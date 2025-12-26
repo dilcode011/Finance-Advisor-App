@@ -2,7 +2,7 @@
 
 FinAdvisor is a secure, full-stack financial management application designed to help users track daily expenses, visualize spending trends, and predict future budgets using basic AI.
 
-![FinAdvisor Preview]![alt text](image.png)
+<b>FinAdvisor Preview</b>![alt text](image.png)
 
 ## 🚀 Features
 
@@ -33,5 +33,5 @@ FinAdvisor is a secure, full-stack financial management application designed to 
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/YOUR_USERNAME/finance-advisor.git](https://github.com/YOUR_USERNAME/finance-advisor.git)
-cd finance-advisor
+git clone [ https://github.com/dilcode011/Finance-Advisor-App.git]( https://github.com/dilcode011/Finance-Advisor-App.git)
+cd Finance-Advisor-App
