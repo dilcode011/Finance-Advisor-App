@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Advisor Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.3.0/papaparse.min.js"></script>
+
+    <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
+
+</head>
+
+<body>
+    <section id="advisorProfiles" class="dashboard-section advisor-grid-container">
+        <h2>Connect with a Financial Advisor</h2>
+
+        <div class="advisor-card">
+            <img src="images/f2.jpg" alt="Nirmal Rishi" class="advisor-img">
+            <h3>Nirmal Rishi</h3>
+            <p class="advisor-specialty">Specializes in **Retirement Planning & Investments**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/919136191919?text=Hello%20Nirmal Rishi,%20I'd%20like%20to%20book%20a%20Specializes%20in%20retirement%20planning%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+
+        <div class="advisor-card">
+            <img src="images/f3.webp" alt="Suresh Sadagopan" class="advisor-img">
+            <h3>Suresh Sadagopan</h3>
+            <p class="advisor-specialty">Specializes in **Debt Management & Budgeting**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,000/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918076168504?text=Hello%20Suresh Sadagopan,%20I%20need%20help%20with%20debt%20management%20and%20budgeting."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images/f4.webp" alt="Lovaii Navlakhi" class="advisor-img">
+            <h3> Lovaii Navlakhi</h3>
+            <p class="advisor-specialty">Specializes in **Tax Advisors / Tax Consultants**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918860219900?text=Hello%20Lovaii Navlakhi,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images/f5.jpg" alt="Hemant Beniwal" class="advisor-img">
+            <h3>Hemant Beniwal</h3>
+            <p class="advisor-specialty">Specializes in **Estate Planners**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918860219900?text=Hello%20Hemat Beniwal,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images/f6.webp" alt="Motilal Oswal" class="advisor-img">
+            <h3>Motilal Oswal</h3>
+            <p class="advisor-specialty">Specializes in **Insurance Advisors**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/919136191919?text=Hello%20Motilal Oswal,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images/f7.webp" alt="Ajay Pruthi" class="advisor-img">
+            <h3>Ajay Pruthi </h3>
+            <p class="advisor-specialty">Specializes in **Wealth Managers**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918076168504?text=Hello%20Ajay Pruthi,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    💬 Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images/f8.webp" alt="Akshay Nayak" class="advisor-img">
+            <h3> Akshay Nayak</h3>
+            <p class="advisor-specialty">Specializes in **Corporate Financial Advisors**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918860219900?text=Hello%20Akshay Nayak,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+        <div class="advisor-card">
+            <img src="images\f1.webp" alt="Charles Schwab" class="advisor-img">
+            <h3>Charles Schwab</h3>
+            <p class="advisor-specialty">Specializes in **Budgeting & Cash-Flow Advisors**.</p>
+            <p class="advisor-rate">Consultation Fee: ₹1,500/hour</p>
+
+            <div class="advisor-actions">
+                <a href="https://wa.me/918076168504?text=Hello%20Charles Schwab,%20I'd%20like%20to%20book%20a%20consultation%20on%20retirement%20planning."
+                    target="_blank" class="btn whatsapp-btn">
+                    Chat on WhatsApp
+                </a>
+
+
+            </div>
+        </div>
+
+
+    </section>
+    <section class="dashboard-section">
+    </section>
+    </main>
+</body>
+
+</html>

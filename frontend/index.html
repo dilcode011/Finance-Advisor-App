@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinAdvisor | Personal Financial Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="css.css">
+</head>
+<body>
+    <header id="welcomeArea" class="banner">
+        <nav class="navbar">
+            <div class="navbar-brand">
+                <a href="#">
+                    <img src="Images/FA_logo.png" alt="FinAdvisor Logo" class="logo-img">
+                </a>
+            </div>
+            <ul class="navbar-links">
+                <li><a href="#top">Home</a></li>
+                <li><a href="Advisor.html">Advisor</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="navbar-auth">
+                <div id="authButtons">
+                    <button class="btn" id="loginBtn">Login</button>
+                    <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+                </div>
+                <div id="userInfo" style="display: none;">
+                    <span id="welcomeUser"></span>
+                    <button class="btn" id="logoutBtn">Logout</button>
+                </div>
+            </div>
+        </nav>
+        <div id="welcomeBanner" class="welcome-banner" style="display: none;"></div>
+        <div class="main-content" id="promptToLogin">
+            <div class="content">
+                <h2>I AM <span id="text"></span></h2>
+                <p>Welcome to FinAdvisor. Please <b>LOGIN</b> or <b>Sign Up</b> to access your dashboard.</p>
+                <button class="btn btn-primary" id="joinUsBtn">Join Us</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="dashboard" style="display: none;">
+        <section class="dashboard-section">
+            <h2>Add New Expense</h2>
+            <form id="expenseForm" class="expense-form">
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" placeholder="e.g., Food, Rent" required>
+                </div>
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" step="0.01" placeholder="e.g., 500.50" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Expense</button>
+            </form>
+        </section>
+        
+        <section class="dashboard-section chart-container">
+            <div>
+                <h2>Expense Summary</h2>
+                <canvas id="summaryChart"></canvas>
+            </div>
+            <div>
+                <h2>Monthly Expense Trend</h2>
+                <canvas id="trendChart"></canvas>
+            </div>
+            <div class="prediction-box">
+                <h2>Expected Expenditure</h2>
+                <button id="predictBtn" class="btn">Predict Next Month's Expense</button>
+                <p id="prediction">Not enough data to predict.</p>
+            </div>
+        </section>
+
+        <section class="dashboard-section">
+            <h2>All Expenses</h2>
+            <table id="expenseTable" class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- New History Section -->
+        <section class="dashboard-section">
+            <h2>Expense History</h2>
+            <div class="form-group">
+                <label for="historyMonth">Select Month</label>
+                <select id="historyMonth">
+                    <option value="">Select a month</option>
+                </select>
+            </div>
+            <table id="historyTable" class="expense-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <div class="history-summary">
+                <p id="historyTotal">Total: ₹0.00</p>
+                <p id="historyPrediction">Predicted Next Month: ₹0.00</p>
+                <p id="historyActual">Actual Expenditure: ₹0.00</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeLogin">&times;</span>
+            <h2>Login to Your Account</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeSignup">&times;</span>
+            <h2>Create an Account</h2>
+            <div class="social-login">
+                <button class="social-btn" id="googleSignup">Sign Up as User</button>
+            </div>
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="signup-email">Email</label>
+                    <input type="email" id="signup-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <aside class="about-sidebar" id="aboutSidebar">
+        <button class="about-close" id="closeAbout">×</button>
+        <div class="about-content">
+            <h3>About FinAdvisor</h3>
+            <p>
+                FinAdvisor is your personal finance companion. Track expenses, get smart predictions,
+                and connect with certified financial advisors – all in one secure dashboard.
+            </p>
+            <ul class="about-list">
+                <li>Real-time expense tracking</li>
+                <li>AI-powered monthly predictions</li>
+                <li>One-click advisor booking</li>
+                <li>Secure & private data</li>
+            </ul>
+        </div>
+    </aside>
+
+    <button class="about-toggle" id="openAbout" aria-label="Open About Us">
+        <i class="fas fa-info-circle"></i> About
+    </button>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <a href="#">
+                    <img src="Images/FA_logo.png" alt="FinAdvisor Logo" class="logo-img-footer">
+                </a>
+                <p>&copy; 2025 FinAdvisor. All rights reserved.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#top">Home</a></li>
+                    <li><a href="Advisor.html">Advisor</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p>Email: <a href="mailto:support@finadvisor.com">support@finadvisor.com</a></p>
+                <p>Phone: +91 1234 567 890</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Built for a secure and insightful financial journey.</p>
+        </div>
+    </footer>
+
+    <button id="darkModeToggle" aria-label="Toggle dark mode">🌙</button>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/papaparse/5.3.0/papaparse.min.js"></script>
+    <script src="https://unpkg.com/typed.js@2.0.15/dist/typed.umd.js"></script>
+    <script src="jscript.js"></script>
+</body>
+</html>

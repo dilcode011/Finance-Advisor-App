@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Particle Background</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050505;
+            /* Deep black background */
+            overflow: hidden;
+            /* Prevent scrollbars */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* The Canvas sits in the background */
+        #bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        /* Content sits on top of the canvas */
+        .content {
+            position: absolute;
+            z-index: 2;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            pointer-events: none;
+            /* Let mouse interact with canvas through text */
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: -webkit-linear-gradient(#fff, #a1c4fd);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            pointer-events: auto;
+            /* Re-enable clicks for buttons */
+            padding: 12px 30px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="bg-canvas"></canvas>
+
+    <div class="content">
+        <h1>Antigravity Download</h1>
+        <a href="#" class="btn">Download for Windows</a>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+
+        let particlesArray;
+
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Handle Mouse Interactions
+        const mouse = {
+            x: null,
+            y: null,
+            radius: 150 // The radius of influence around the mouse
+        }
+
+        window.addEventListener('mousemove', function (event) {
+            mouse.x = event.x;
+            mouse.y = event.y;
+        });
+
+        // Reset mouse position when leaving window
+        window.addEventListener('mouseout', function () {
+            mouse.x = undefined;
+            mouse.y = undefined;
+        });
+
+        // Create Particle Class
+        class Particle {
+            constructor(x, y, directionX, directionY, size, color) {
+                this.x = x;
+                this.y = y;
+                this.directionX = directionX;
+                this.directionY = directionY;
+                this.size = size;
+                this.color = color;
+
+                // Backup original position/speed to return to normal
+                this.baseX = x;
+                this.baseY = y;
+                this.density = (Math.random() * 30) + 1;
+            }
+
+            // Draw particle
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2, false);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+
+            // Update particle position
+            update() {
+                // Check collision with mouse
+                let dx = mouse.x - this.x;
+                let dy = mouse.y - this.y;
+                let distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Interaction Logic: Push particles away from mouse
+                if (distance < mouse.radius) {
+                    const forceDirectionX = dx / distance;
+                    const forceDirectionY = dy / distance;
+                    const maxDistance = mouse.radius;
+                    const force = (maxDistance - distance) / maxDistance;
+                    const directionX = forceDirectionX * force * this.density;
+                    const directionY = forceDirectionY * force * this.density;
+
+                    this.x -= directionX;
+                    this.y -= directionY;
+                } else {
+                    // Return to normal drift if mouse is far
+                    if (this.x !== this.baseX) {
+                        let dx = this.x - this.baseX;
+                        this.x -= dx / 10;
+                    }
+                    if (this.y !== this.baseY) {
+                        let dy = this.y - this.baseY;
+                        this.y -= dy / 10;
+                    }
+                }
+
+                // Add constant subtle drift (The "Moving" part)
+                this.x += this.directionX;
+                this.y += this.directionY;
+
+                // Wrap around screen (Infinite effect)
+                if (this.x < 0 || this.x > canvas.width) this.directionX = -this.directionX;
+                if (this.y < 0 || this.y > canvas.height) this.directionY = -this.directionY;
+
+                this.draw();
+            }
+        }
+
+        function init() {
+            particlesArray = [];
+            // Calculate number of particles based on screen size
+            let numberOfParticles = (canvas.height * canvas.width) / 1000;
+
+            for (let i = 0; i < numberOfParticles; i++) {
+                let size = (Math.random() * 3) + 1;
+                let x = (Math.random() * ((innerWidth - size * 2) - (size * 2)) + size * 2);
+                let y = (Math.random() * ((innerHeight - size * 2) - (size * 2)) + size * 2);
+
+                // Random speed
+                let directionX = (Math.random() * 0.4) - 0.2;
+                let directionY = (Math.random() * 0.4) - 0.2;
+
+                // Colors from the image (White, Blue, Cyan)
+                let colors = ['white', 'grey'];
+                let color = colors[Math.floor(Math.random() * colors.length)];
+
+                particlesArray.push(new Particle(x, y, directionX, directionY, size, color));
+            }
+        }
+
+        function drawMoon() {
+            const moonX = canvas.width - 150;
+            const moonY = 150;
+            const moonRadius = 80;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(moonX, moonY, moonRadius, 0, Math.PI * 2, false);
+
+            // Moon Glow
+            ctx.shadowColor = '#fff';
+            ctx.shadowBlur = 50;
+
+            // Moon Gradient
+            const gradient = ctx.createRadialGradient(moonX - 30, moonY - 30, 10, moonX, moonY, moonRadius);
+            gradient.addColorStop(0, '#fff');
+            gradient.addColorStop(0.8, '#d0d0d0');
+            gradient.addColorStop(1, '#a0a0a0');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+
+            // Craters
+            ctx.shadowBlur = 0; // Reset shadow for craters
+            ctx.fillStyle = 'rgba(100, 100, 100, 0.2)';
+
+            // Crater 1
+            ctx.beginPath();
+            ctx.arc(moonX - 20, moonY + 10, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crater 2
+            ctx.beginPath();
+            ctx.arc(moonX + 30, moonY - 20, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Crater 3
+            ctx.beginPath();
+            ctx.arc(moonX + 10, moonY + 40, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            // Clear canvas but keep a slight trail? No, clean wipe for crisp dots.
+            ctx.clearRect(0, 0, innerWidth, innerHeight);
+
+            // Draw Moon first so particles (stars) appear in front? 
+            // Or Moon last so it blocks stars? Usually stars are behind the moon.
+            // Let's draw Moon LAST to block the stars for a solid look.
+            // Wait, if I draw Moon last, the stars at that position will disappear behind it.
+            // That is correct behavior for a solid moon in space.
+
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+            }
+
+            drawMoon();
+        }
+
+        // Handle Resize
+        window.addEventListener('resize', function () {
+            canvas.width = innerWidth;
+            canvas.height = innerHeight;
+            init();
+        });
+
+        init();
+        animate();
+
+    </script>
+</body>
+
+</html>
