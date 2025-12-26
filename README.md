@@ -2,7 +2,7 @@
 
 FinAdvisor is a secure, full-stack financial management application designed to help users track daily expenses, visualize spending trends, and predict future budgets using basic AI.
 
-![FinAdvisor Preview](![alt text](image.png))
+![FinAdvisor Preview]![alt text](image.png)
 
 ## 🚀 Features
 
